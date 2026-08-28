@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the associated paper and software archive."
+title: "Kraichnan Passive-Scalar Simulations"
+version: "0.1.0"
+date-released: "2026-08-23"
+authors:
+  - family-names: "Li"
+    given-names: "Long"
+repository-code: "https://github.com/CHANGE-ME/kraichnan-scalar"
+# Add the Zenodo DOI after creating the release:
+# doi: "10.5281/zenodo.CHANGE-ME"
