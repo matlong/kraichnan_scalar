@@ -1,11 +1,26 @@
 cff-version: 1.2.0
-message: "If you use this code, please cite the associated paper and software archive."
-title: "Kraichnan Passive-Scalar Simulations"
-version: "0.1.0"
-date-released: "2026-08-23"
+message: "If you use this software, please cite the software and the associated paper."
+title: "Kraichnan Scalar"
+type: software
+
 authors:
   - family-names: "Li"
     given-names: "Long"
-repository-code: "https://github.com/CHANGE-ME/kraichnan-scalar"
-# Add the Zenodo DOI after creating the release:
-# doi: "10.5281/zenodo.CHANGE-ME"
+  - family-names: "Considera"
+    given-names: "André L. P."
+  - family-names: "Thalabard"
+    given-names: "Simon"
+
+version: 1.0.0
+repository-code: "https://github.com/matlong/kraichnan_scalar"
+
+preferred-citation:
+  type: article
+  title: "Simulating passive scalar advection in rough Kraichnan flows"
+  authors:
+    - family-names: "Li"
+      given-names: "Long"
+    - family-names: "Considera"
+      given-names: "André L. P."
+    - family-names: "Thalabard"
+      given-names: "Simon"
