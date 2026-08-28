@@ -2,6 +2,19 @@
 
 This directory contains the numerical solver, production driver, post-processing scripts, and computing-environment information used for the simulations in *Simulating passive scalar advection in rough Kraichnan flows*.
 
+## Environment
+
+Create the environment with
+
+```bash
+conda env create -f torch_gpu.yml
+conda activate torch_gpu
+```
+
+The environment contains the Python, PyTorch/CUDA, NumPy, and related dependencies required by the simulation and analysis scripts.
+
+* Tested with GPUs Tesla V100, A100, and H100.
+
 ## Files
 
 ### `scalar_solver.py`
@@ -74,17 +87,6 @@ Example SLURM script for running `scalar_stats.py` in parallel on multiple GPUs.
 ### `torch_gpu.yml`
 
 Conda environment used for GPU simulations and post-processing.
-
-## Environment
-
-Create the environment with
-
-```bash
-conda env create -f torch_gpu.yml
-conda activate torch_gpu
-```
-
-The environment contains the Python, PyTorch/CUDA, NumPy, and related dependencies required by the simulation and analysis scripts.
 
 ## Running a simulation
 
