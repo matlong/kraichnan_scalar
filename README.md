@@ -42,5 +42,7 @@ See the `LICENSE` file for licensing information.
 ## Contact
 
 Long Li
+
 Institut de Physique de Nice (INPHYNI), Université Côte d'Azur, CNRS, France
+
 long.li@inria.fr · Long.LI@univ-cotedazur.fr
