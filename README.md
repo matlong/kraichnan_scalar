@@ -17,7 +17,7 @@ kraichnan_scalar/
 
 ### Simulation
 
-The [`simulation/`](simulation/) directory contains the pseudo-spectral solver, the production simulation driver, and scripts for computing scalar and velocity statistics.
+The [`simulation/`](simulation/) directory contains the PyTorch pseudo-spectral solver, the production simulation driver, and scripts for computing scalar and velocity statistics.
 
 See [`simulation/README.md`](simulation/README.md) for installation, usage, output files, and GPU/SLURM instructions.
 

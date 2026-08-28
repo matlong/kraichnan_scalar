@@ -4,7 +4,7 @@ This directory contains the numerical solver, production driver, post-processing
 
 ## Environment
 
-Create the environment with
+Create the PyTorch-GPU environment with
 
 ```bash
 conda env create -f torch_gpu.yml
