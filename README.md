@@ -2,7 +2,7 @@
 
 This repository contains the numerical code and analysis notebooks accompanying the paper *Simulating passive scalar advection in rough Kraichnan flows*.
 
-The project provides a two-dimensional pseudo-spectral implementation of passive-scalar advection by Kraichnan random flows, together with the post-processing and analysis used in the paper.
+The project provides a GPU-accelerated PyTorch implementation of passive-scalar advection by two-dimensional Kraichnan random flows, together with the post-processing and analysis used in the paper.
 
 ## Repository structure
 
