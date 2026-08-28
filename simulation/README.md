@@ -1,0 +1,121 @@
+# Simulation
+
+This directory contains the numerical solver, production driver, post-processing scripts, and computing-environment information used for the simulations in *Simulating passive scalar advection in rough Kraichnan flows*.
+
+## Files
+
+### `scalar_solver.py`
+
+Core PyTorch pseudo-spectral solver.
+
+The main class, `ScalarBM2D`, simulates a passive scalar advected by a two-dimensional Kraichnan random flow that is white in time. Spatial derivatives are evaluated spectrally and the nonlinear advection term is evaluated in physical space. The solver includes spectral dealiasing/filtering, stochastic scalar forcing, molecular diffusion, and several Runge--Kutta time-integration schemes.
+
+The file also contains `ScalarOU2D`, a time-regularized extension based on an Ornstein--Uhlenbeck velocity process.
+
+### `run_scalar_bm2d.py`
+
+Production driver for `ScalarBM2D`.
+
+Physical and numerical parameters are defined in the `param` dictionary near the beginning of the script. The script initializes the solver, advances the scalar field, and periodically saves snapshots.
+
+A run produces a directory containing
+
+```text
+param.pth
+theta_0.npz
+theta_1.npz
+...
+```
+
+where `param.pth` stores the simulation parameters and each `theta_*.npz` file contains the simulation time and scalar field.
+
+### `global_stats.py`
+
+Computes global scalar statistics from the saved snapshots.
+
+Usage:
+
+```bash
+python global_stats.py <run_dir>
+```
+
+The results are written to `trms.npz`.
+
+### `scalar_stats.py`
+
+Computes the scalar statistics used in the analysis, including structure functions, probability density functions, scalar-increment PDFs, and the angle-averaged scalar spectrum.
+
+Usage:
+
+```bash
+python scalar_stats.py <run_dir>
+```
+
+The processed statistics are written to `diag.npz`.
+
+The script can run on a CPU, a single GPU, or multiple GPUs under SLURM.
+
+### `velocity_stats.py`
+
+Generates independent realizations of the prescribed Kraichnan flow and estimates its angle-averaged spectrum.
+
+Usage:
+
+```bash
+python velocity_stats.py <run_dir>
+```
+
+The results are written to `uv_stat.npz`.
+
+### `scalar_stats.slurm`
+
+Example SLURM script for running `scalar_stats.py` in parallel on multiple GPUs. Cluster-specific paths, allocation information, GPU type, and resource requests should be modified before use.
+
+### `torch_gpu.yml`
+
+Conda environment used for GPU simulations and post-processing.
+
+## Environment
+
+Create the environment with
+
+```bash
+conda env create -f torch_gpu.yml
+conda activate torch_gpu
+```
+
+The environment contains the Python, PyTorch/CUDA, NumPy, and related dependencies required by the simulation and analysis scripts.
+
+## Running a simulation
+
+First edit the `param` dictionary in `run_scalar_bm2d.py` to select the resolution, roughness exponent, diffusivity, time-stepping method, output path, and other numerical parameters.
+
+Then run
+
+```bash
+python run_scalar_bm2d.py
+```
+
+The scalar snapshots and `param.pth` are saved in the output directory specified by the driver.
+
+## Post-processing
+
+For a simulation stored in `<run_dir>`, the main post-processing commands are
+
+```bash
+python global_stats.py <run_dir>
+python scalar_stats.py <run_dir>
+python velocity_stats.py <run_dir>
+```
+
+For multi-GPU scalar post-processing on a SLURM cluster, adapt `scalar_stats.slurm` to the local system and submit it with
+
+```bash
+sbatch scalar_stats.slurm
+```
+
+The resulting processed files (`trms.npz`, `diag.npz`, and `uv_stat.npz`) provide the inputs used by the analysis notebooks.
+
+## Data workflow
+
+Raw scalar snapshots can be large and are therefore not distributed through the GitHub repository. The processed data used to reproduce the analyses and figures in the paper will be archived separately on Zenodo.
