@@ -16,9 +16,9 @@ simulation/scalar_stats.py
 simulation/velocity_stats.py
 ```
 
-The numerical data required to run the notebooks and reproduce the paper figures are not stored in the GitHub repository because of their size. They will be archived separately on Zenodo.
+The numerical data required to run the notebooks and reproduce the paper figures are not stored in the GitHub repository because of their size. They are archived separately on Zenodo:
 
-**Zenodo data:** DOI/link to be added after publication of the archive.
+**Zenodo DOI:** https://doi.org/10.5281/zenodo.22145071
 
 After downloading the processed data from Zenodo, place or link the files according to the paths expected by the notebooks.
 

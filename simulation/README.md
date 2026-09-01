@@ -120,4 +120,6 @@ The resulting processed files (`trms.npz`, `diag.npz`, and `uv_stat.npz`) provid
 
 ## Data workflow
 
-Raw scalar snapshots can be large and are therefore not distributed through the GitHub repository. The processed data used to reproduce the analyses and figures in the paper will be archived separately on Zenodo.
+Raw scalar snapshots can be large and are therefore not distributed through the GitHub repository. The processed data used to reproduce the analyses and figures in the paper are archived separately on Zenodo:
+
+**Zenodo DOI:** https://doi.org/10.5281/zenodo.22145071

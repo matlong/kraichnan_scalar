@@ -12,6 +12,8 @@ authors:
     given-names: "Simon"
 
 version: 1.0.0
+date-released: 2026-08-29
+doi: "10.5281/zenodo.22145071"
 repository-code: "https://github.com/matlong/kraichnan_scalar"
 
 preferred-citation:
@@ -24,3 +26,6 @@ preferred-citation:
       given-names: "André L. P."
     - family-names: "Thalabard"
       given-names: "Simon"
+  year: 2026
+  doi: "10.48550/arXiv.2608.29321"
+  url: "https://arxiv.org/abs/2608.29321"      
