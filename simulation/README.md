@@ -120,6 +120,34 @@ The resulting processed files (`trms.npz`, `diag.npz`, and `uv_stat.npz`) provid
 
 ## Data workflow
 
-Raw scalar snapshots can be large and are therefore not distributed through the GitHub repository. The processed data used to reproduce the analyses and figures in the paper are archived separately on Zenodo:
+Raw scalar snapshots can be large and are therefore not distributed through the GitHub repository. The processed data used to reproduce the analyses and figures in the paper will be archived separately on Zenodo.
 
-**Zenodo DOI:** https://doi.org/10.5281/zenodo.22145071
+## Updates
+
+Changes with respect to the previous version in `../v1/simulation/`.
+
+### `scalar_solver.py`
+
+The 2/3 dealiasing mask is now applied to the prescribed velocity spectrum and to
+the random-forcing kernel, in both `ScalarBM2D` and `ScalarOU2D`. Previously the
+mask was applied to the advection term only, so that the velocity and forcing
+fields retained modes above `N/3`. All fields entering the time stepping are now
+band-limited to `|k| <= N/3`.
+
+### `scalar_stats.py`
+
+* **Structure functions.** The lags are now logarithmically spaced integers,
+  `n_per_decade = 32` per decade up to `min(nx, ny)/2`, instead of every integer
+  lag. They are stored as `d_list` together with `l_list`.
+* **Isotropy.** Increments are taken along both grid directions and averaged. The
+  two directions are also stored separately, as `SF_theta_x` and `SF_theta_y`.
+* **Per-snapshot statistics.** The structure functions are no longer accumulated in
+  place. They are kept snapshot by snapshot in `SF_snap`, together with `t_snap`
+  and `idx_snap`, which allows the statistical uncertainty of the fitted exponents
+  to be estimated by a block bootstrap over the time record.
+* **PDFs.** The probability density functions of the scalar gradient and of the
+  scalar Laplacian are no longer computed, and the range of the scalar PDF is
+  widened to 30 RMS. The increment PDFs are unchanged.
+
+The other files (`run_scalar_bm2d.py`, `global_stats.py`, `velocity_stats.py`,
+`scalar_stats.slurm`, `torch_gpu.yml`) are unchanged.

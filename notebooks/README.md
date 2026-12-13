@@ -16,9 +16,9 @@ simulation/scalar_stats.py
 simulation/velocity_stats.py
 ```
 
-The numerical data required to run the notebooks and reproduce the paper figures are not stored in the GitHub repository because of their size. They are archived separately on Zenodo:
+The numerical data required to run the notebooks and reproduce the paper figures are not stored in the GitHub repository because of their size. They will be archived separately on Zenodo.
 
-**Zenodo DOI:** https://doi.org/10.5281/zenodo.22145071
+**Zenodo data:** DOI/link to be added after publication of the archive.
 
 After downloading the processed data from Zenodo, place or link the files according to the paths expected by the notebooks.
 
@@ -27,3 +27,31 @@ After downloading the processed data from Zenodo, place or link the files accord
 Each notebook begins with a short description of the analysis it performs. Running the notebooks with the corresponding processed data reproduces the associated analyses and figures from the paper.
 
 The notebooks are intended primarily as reproducibility material for the published results rather than as part of the simulation workflow itself.
+
+## Updates
+
+Changes with respect to the previous version.
+
+| Notebook | Figures | Status |
+| --- | --- | --- |
+| `snapshots.ipynb` | `spot` | unchanged |
+| `second_order.ipynb` | `spec`, `S2`, `conv_spec`, `conv_S2` | global norms moved out |
+| `global_stats.ipynb` | `norm`, `kappa_eff` | new |
+| `intermittency_ess.ipynb` | `flat_ess`, `pdf_dtheta`, `zetap_ess`, `windows_ess_N1024`, `windows_ess_N2048`, `flat_direct`, `conv_t0` | replaces `intermittency.ipynb` |
+| `finite_size.ipynb` | `spec_kappa`, `S2_kappa`, `S2_finite` | unchanged |
+| `conv_dt.ipynb` | `conv_dt` | new |
+| `tauberian.ipynb` | `D12`, `Su` | new |
+
+* `intermittency_ess.ipynb` replaces `intermittency.ipynb`. The anomalous exponent
+  of the flatness and the higher-order scaling exponents are now measured by
+  extended self-similarity, over fitting windows detected automatically from the
+  local ESS exponent, with separate statistical and systematic uncertainties. It
+  also produces the comparison with direct fits and the convergence of the
+  exponents with the length of the time record.
+* `global_stats.ipynb` collects the global scalar norms, previously in
+  `second_order.ipynb`, together with the effective scalar diffusivity and its
+  convergence with the time step.
+* `conv_dt.ipynb` reads the time-step convergence runs in `../data/conv_dt/`.
+* `tauberian.ipynb` evaluates the rough and smooth decay rates of the velocity
+  correlation by Riemann summation of its spectral representation. It requires no
+  simulation data.

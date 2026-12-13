@@ -29,7 +29,7 @@ See [`notebooks/README.md`](notebooks/README.md) for details.
 
 ## Data
 
-The raw and processed numerical data used for the paper are not included in this GitHub repository. They are archived separately on Zenodo: [doi:10.5281/zenodo.22145071](https://doi.org/10.5281/zenodo.22145071)
+The raw and processed numerical data used for the paper are not included in this GitHub repository. They are archived separately on Zenodo: [doi:10.5281/zenodo.25140314](https://doi.org/10.5281/zenodo.25140314)
 
 ## Citation
 

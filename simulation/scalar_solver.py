@@ -94,6 +94,8 @@ class ScalarBM2D:
         spec = (self.k**2 + 1)**(-1-self.alpha) 
         spec *= torch.exp(-(self.k/self.k_eta)**2) # regularized at small scales  
         spec[self.k==0] = 0 # ensure zero mean
+        if self.dealias_type == '2/3':
+            spec *= self.mask_dealias
         self.sigma_xx *= spec.sqrt()
         self.sigma_yy *= spec.sqrt()
         self.sigma_xy *= spec.sqrt()
@@ -113,6 +115,8 @@ class ScalarBM2D:
         # --- Random forcing correlation ---
         self.sigma_f = torch.exp(-0.5*(self.k/self.kf)**2) # Gaussian kernel
         self.sigma_f[self.k==0] = 0. # zero mean
+        if self.dealias_type == '2/3':
+            self.sigma_f *= self.mask_dealias
         self.sigma_f *= (self.epsilon / (abs(self.sigma_f)**2 * self.mask_int).sum()).sqrt() # normalization
 
     def _setup_solver(self):
@@ -426,6 +430,8 @@ class ScalarOU2D:
         spec = (self.k**2 + 1)**(-1-self.alpha) 
         spec *= torch.exp(-(self.k/self.k_eta)**2) # regularized at small-scales 
         spec[self.k==0] = 0 # ensure zero mean
+        if self.dealias_type == '2/3':
+            spec *= self.mask_dealias
         self.sigma_xx *= spec.sqrt()
         self.sigma_yy *= spec.sqrt()
         self.sigma_xy *= spec.sqrt()
@@ -452,6 +458,8 @@ class ScalarOU2D:
         # --- Random forcing correlation ---
         self.sigma_f = torch.exp(-0.5*(self.k/self.kf)**2) # Gaussian kernel
         self.sigma_f[0,0] = 0. # zero mean
+        if self.dealias_type == '2/3':
+            self.sigma_f *= self.mask_dealias
         self.sigma_f *= (self.epsilon / (abs(self.sigma_f)**2 * self.mask_int).sum()).sqrt() # normalization
 
     def _setup_solver(self):
